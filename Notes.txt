@@ -1,0 +1,30 @@
+c++ is an Object oriented programming language
+it follows the concept of OOPS
+
+imperative Oriented Programming:
+-OOP - A programming peradigm
+-POP - Procedure Oriented Paradigm
+
+-Functions in POP can share the global data
+in POP data is not secure and any function can access it when stored locally
+not secure
+not suitable for larger applications due to interdependencies of many functions.
+
+OOP Approach/concepts
+here data and function are separated unlike POP
+there is use of access specifiers
+
+-concepts
+a)Object
+for example a student eg male and female
+so we can use the class of student and a studennt can have attributes or properties eg height,handsetc
+and also the student can have functions or methods i.e that is what he/she can do eg read or write
+b)Abstraction
+ hiding what we are doing in the background
+c)Encapsulation
+binding data and code in one unit
+d)Polymorpism
+overloading
+overriding   
+e)
+inheritance
