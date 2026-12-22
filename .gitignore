@@ -1,1 +1,15 @@
 /pics
+
+# Compiled binaries and object files
+*.exe
+*.obj
+*.o
+*.out
+*.pdb
+
+# Build output
+build/
+cmake-build-*/
+
+# Visual Studio generated files
+.vs/
