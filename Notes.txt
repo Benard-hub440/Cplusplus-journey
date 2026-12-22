@@ -1,3 +1,4 @@
+<C++>
 c++ is an Object oriented programming language
 it follows the concept of OOPS
 
@@ -19,7 +20,7 @@ a)Object
 for example a student eg male and female
 so we can use the class of student and a studennt can have attributes or properties eg height,handsetc
 and also the student can have functions or methods i.e that is what he/she can do eg read or write
-b)Abstraction
+
  hiding what we are doing in the background
 c)Encapsulation
 binding data and code in one unit
@@ -27,4 +28,40 @@ d)Polymorpism
 overloading
 overriding   
 e)
-inheritance
+inheritances
+
+Structure of c++ Programming
+a)Documentation Section(optional) like Pyhton #comment eg //comment in c++
+b)link Section(compulsory section)
+header namespace
+#include <iostream.h>  now we use <iostream>- contains the objects of header under a namespce header
+-namespace concept reduces the ambiguity in a project or code
+provide scope of eg a function in a program for example ns1::sort(); and ns2::sort();
+c)Defination Section
+d)Global Declaration Section
+e)Class Defination
+f)Main Function Section(compulsory section)
+g)sub.Program Section 
+user-defined function
+
+Constant & Variables
+constants ere fixed values
+-integers
+-real/floating Point
+-chars
+-strings
+declaring - const int a = 10; 
+variables on the otherhand can change
+eg int a = 10;
+
+Keywords and Identifiers
+Identifiers sequence of chars that will call an namespace
+keywords are already defined eg not, or, and_or 
+there is a list of predefined Identifiers for example cin,cout,include,main and many others
+
+Data Types in C++
+they can be grouped into 3:
+-primary,derived and user_defined 
+data modifier: signed,unsigned,short and long
+
+when assigning for example short int; we can use or assign signed and unsigned 
