@@ -9,8 +9,12 @@ These pages organize the topics currently recorded in the original learning jour
 3. [Constants and variables](fundamentals/constants-and-variables.md)
 4. [Keywords and identifiers](fundamentals/keywords-and-identifiers.md)
 5. [Data types and integer modifiers](fundamentals/data-types-and-integer-modifiers.md)
+6. [Floating-point types](fundamentals/floating-point-types.md)
+7. [Character types](fundamentals/character-types.md)
+8. [Boolean and void types](fundamentals/boolean-and-void-types.md)
+9. [Input and output](fundamentals/input-and-output.md)
 
-The order follows the progression in Notes.txt: broad programming paradigms and OOP, then program structure, and then constants, names, and types. The individual pages group related explanations together.
+The order follows the progression in Notes.txt: broad programming paradigms and OOP, then program structure, constants, names, and the types and I/O topics added later. The individual pages group related explanations together.
 
 ## Source and related experiments
 
@@ -19,6 +23,11 @@ The order follows the progression in Notes.txt: broad programming paradigms and 
 - Constant experiment: [constvar.cpp](../constvar.cpp)
 - Integer-type experiment: [interger.cpp](../interger.cpp)
 - Identifier experiment: [keyword_identifier.cpp](../keyword_identifier.cpp)
+- Floating-point experiment: [float\_.cpp](../float_.cpp)
+- Character experiment: [char_DT.cpp](../char_DT.cpp)
+- Wide-character experiment: [wchar_DT.cpp](../wchar_DT.cpp)
+- Boolean and `void*` experiment: [bool_DT.cpp](../bool_DT.cpp)
+- Console input/output experiment: [input_output.cpp](../input_output.cpp)
 
 The C++ files are companion experiments, not replacements for the journal. Technical observations about them are labeled in the relevant topic pages.
 

@@ -13,3 +13,5 @@ cmake-build-*/
 
 # Visual Studio generated files
 .vs/
+
+/AGENT.md

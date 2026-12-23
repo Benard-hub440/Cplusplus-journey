@@ -65,3 +65,34 @@ they can be grouped into 3:
 data modifier: signed,unsigned,short and long
 
 when assigning for example short int; we can use or assign signed and unsigned 
+float
+float = 4 bytes
+what is a flow data type basically any number with a decimal eg 3.2f note always ended with an f.
+float has 6 digits of precision uless specified by the user
+we can use double to print more than 15 digits
+double takes - 8bytes
+long double takes - 12 bytes and is set to 18 digits 
+
+character Datatypes
+unsigned chars 0-255
+signed chars - 128
+Uses ASCII to store characters in a computer memory when converted to binaryor integer
+
+wchart data  types in C++
+mainly used in international languages eg Russian,Japanese etc 
+these can take either 2 bytes or 4 bytes
+for these we use the character encoding code not the ASCII
+
+Bool and void Datatypes
+Bool means either true or false true=1 false=0
+void Datatypes- not accepting any argument
+
+Input and Output in C++
+iostream means input and output stream in c++
+stream is a sequence of bytes/characters 
+input stream(istream) and output stream(ostream)
+we have 4 input and output objects
+c in=istream,c out=ostream,c err=ostream,c log=ostream
+operators used
+cout << - insertion operator
+cin  >> - extraction operator
