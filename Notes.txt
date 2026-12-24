@@ -96,3 +96,43 @@ c in=istream,c out=ostream,c err=ostream,c log=ostream
 operators used
 cout << - insertion operator
 cin  >> - extraction operator
+
+operators in c++
+these include unary- 1 operend Binary- 2 operend ternary - 3 operend
+Arihtmetic operand eg +,-,*,/,% 
+[++,--] -preincriment and postincrement
+++a -preincrement --a - predecriment
+a++ -postincrement a-- - postdecriment
+
+Relational operator >,<,= etc
+
+logical operators
+logical AND-&& OR-||  NOT-!
+These perform short circuit evaluation  
+
+Bitwise & ~ ^ << >> |
+expression operator
+condition operator 
+
+Operator Precedence and Associativity
+relationship to maths BODMAS and the sequience followed while solving these problems
+eg a = 2+3|12/6-1<<|&&6%7/3*5;  
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a;
+    a = 2 + 3 | 12 / 6 - 1 << 1 && 6 % 7 / 3 * 5;
+    cout << a; // Output: 1
+    return 0;
+}
+```[cite: 4]
+
+### How the Whiteboard Evaluates It
+* **Multiplicative (`*`, `/`, `%`) first:** `12 / 6 = 2`, and `6 % 7 / 3 * 5` → `6 / 3 * 5` → `2 * 5 = 10`, giving `2 + 3 | 2 - 1 << 1 && 10`
+* **Additive (`+`, `-`) next:** `2 + 3 = 5` and `2 - 1 = 1`, giving `5 | 1 << 1 && 10`
+* **Shift (`<<`) next:** `1 << 1 = 2` (shifting `0001` left by 1 gives `0010`), giving `5 | 2 && 10`
+* **Bitwise OR (`|`) next:** `5 | 2` (`0101 | 0010 = 0111`) = `7`, giving `7 && 10`
+* **Logical AND (`&&`) last:** both `7` and `10` are nonzero (truthy), so `7 && 10` evaluates to `1`[cite: 4]
+
+
