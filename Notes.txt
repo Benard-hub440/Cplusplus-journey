@@ -136,3 +136,18 @@ int main() {
 * **Logical AND (`&&`) last:** both `7` and `10` are nonzero (truthy), so `7 && 10` evaluates to `1`[cite: 4]
 
 
+control Structures in c++
+selection control statements if,if-else,else-if,nested if,switch
+iterative control structures for while do-while
+sequential is by default while we write code
+ 
+if else statements
+else if conditions
+Nested if && Nested if else
+
+Switch Case in C++
+  
+
+
+
+

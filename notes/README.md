@@ -14,8 +14,9 @@ These pages organize the topics currently recorded in the original learning jour
 8. [Boolean and void types](fundamentals/boolean-and-void-types.md)
 9. [Input and output](fundamentals/input-and-output.md)
 10. [Operators and precedence](fundamentals/operators.md)
+11. [Control flow](fundamentals/control-flow.md)
 
-The order follows the progression in Notes.txt: broad programming paradigms and OOP, then program structure, constants, names, types, I/O, and operators. The individual pages group related explanations together.
+The order follows the progression in Notes.txt: broad programming paradigms and OOP, then program structure, constants, names, types, I/O, operators, and control flow. The individual pages group related explanations together.
 
 ## Source and related experiments
 
@@ -30,6 +31,8 @@ The order follows the progression in Notes.txt: broad programming paradigms and 
 - Boolean and `void*` experiment: [bool_DT.cpp](../bool_DT.cpp)
 - Console input/output experiment: [input_output.cpp](../input_output.cpp)
 - Operator experiment: [operators.cpp](../operators.cpp)
+- Conditional statements experiment: [if\_.cpp](../if_.cpp)
+- Switch statement and calculator experiment: [switchcase.cpp](../switchcase.cpp)
 
 The C++ files are companion experiments, not replacements for the journal. Technical observations about them are labeled in the relevant topic pages.
 
