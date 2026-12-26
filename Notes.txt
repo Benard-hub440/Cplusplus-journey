@@ -147,6 +147,23 @@ Nested if && Nested if else
 
 Switch Case in C++
   
+Loops in C++
+what we have in a loop:
+-Initialization
+-condition/termination condition
+-update
+
+reqeuires an entry control and exit control
+a)for loop:
+for (expression1, exppression2,expression3)
+
+for(int i=1, i<=10, i++ )
+{
+    cout<<i<<endl;
+    <<cout<<"end of the loop"<<endl;
+}
+
+
 
 
 
