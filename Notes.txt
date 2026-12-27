@@ -163,8 +163,65 @@ for(int i=1, i<=10, i++ )
     <<cout<<"end of the loop"<<endl;
 }
 
+while loop in c++
 
+qns : for example in this loop
+int i;
 
+while (i=1)
+{
+    cout<<i;
+    i++;
+}
+cout<<"Out of loop";
+the loop shall be an infinite loop as will be assigning i =1 all the time 
+This is not equal to i==1
+
+do-while loop
+this is an EXIT-controlled loop
+structure of a do-while loop
+do
+{
+    statement block
+    while(condition);
+}
+do-whileloop
+#include <iostream>
+
+using namespace std;
+
+int main()
+{
+    int i = 0;
+
+    do
+    {
+        cout << "Hi Benard" << endl;
+    } while (i > 0);
+
+    cout << "Out of loop" << endl;
+
+    return 0;
+}
+
+versus while loop
+#include <iostream>
+
+using namespace std;
+
+int main()
+{
+    int i = 0;
+
+    while (i > 0)
+    {
+        cout << "Hi Benard" << endl;
+    }
+
+    cout << "Out of loop" << endl;
+
+    return 0;
+}
 
 
 

@@ -30,6 +30,68 @@
 > cout<<i<<endl;
 > <<cout<<"end of the loop"<<endl;
 > }
+>
+> while loop in c++
+>
+> qns : for example in this loop
+> int i;
+>
+> while (i=1)
+> {
+> cout<<i;
+> i++;
+> }
+> cout<<"Out of loop";
+> the loop shall be an infinite loop as will be assigning i =1 all the time
+> This is not equal to i==1
+>
+> do-while loop
+> this is an EXIT-controlled loop
+> structure of a do-while loop
+> do
+> {
+> statement block
+> while(condition);
+> }
+> do-whileloop
+> #include <iostream>
+>
+> using namespace std;
+>
+> int main()
+> {
+> int i = 0;
+>
+>     do
+>     {
+>         cout << "Hi Benard" << endl;
+>     } while (i > 0);
+>
+>     cout << "Out of loop" << endl;
+>
+>     return 0;
+>
+> }
+>
+> versus while loop
+> #include <iostream>
+>
+> using namespace std;
+>
+> int main()
+> {
+> int i = 0;
+>
+>     while (i > 0)
+>     {
+>         cout << "Hi Benard" << endl;
+>     }
+>
+>     cout << "Out of loop" << endl;
+>
+>     return 0;
+>
+> }
 
 ## Technical Correction
 
@@ -39,6 +101,12 @@
 - The three parts of a traditional `for` loop are separated by semicolons, not commas: `for (initialization; condition; update)`. The initialization happens once, the condition is checked before each iteration, and the update runs after the body (including after a `continue`).
 - The written `for(int i=1, i<=10, i++ )` is not valid syntax for the intended loop: it uses commas where the header needs semicolons, and the initializer is not a valid declaration as written. The `<<cout` line is also not a valid output statement; the stream should appear before the insertion operator, as in `std::cout << ...`.
 - `for` and `while` check their conditions before entering each iteration (entry-controlled). A `do-while` checks its condition after executing the body (exit-controlled). A loop does not require both kinds of control; omitting a `for` condition makes it behave as an always-true condition unless the loop exits another way.
+- In C++, `=` is assignment and `==` is equality comparison. The journal's `while (i=1)` assigns `1` to `i`, and the assignment expression is contextually converted to `true`, so the loop is a possible infinite loop. The declaration `int i;` is also uninitialized; using or assigning to it requires the variable to have a declared value in a valid control flow, but the assignment happens before the loop body.
+- The correct `do-while` syntax places the condition after the closing brace and requires a semicolon: `do { statement-block } while (condition);`. The journal's structural sketch accidentally puts `while(condition);` inside the opening body section.
+- `do-while` checks the condition after executing the body, so the body runs once even if the condition is false initially. The comparison example with `i == 0` prints once; in contrast, `while (i > 0)` checks first and prints nothing for `i == 0`.
+- The [do_while-loop.cpp](../../do_while-loop.cpp) exercise sums entered non-negative numbers and stops on the first negative number. The negative sentinel is tested by the condition but is not added because the `if (num >= 0)` guard runs before the condition is checked.
+- The commented area example in [do_while-loop.cpp](../../do_while-loop.cpp) never reads `c` and prints `c` without assigning it a continuation choice, so `c` would be uninitialized. For a continuation loop, initialize `c` and read it after each calculation, or use a clear input-validation approach.
+- The [while_loop.cpp](../../while_loop.cpp) experiment uses `bool flag` to repeat until the user enters a number strictly outside the invalid range `n <= 2 || n >= 7`. The accepted range described by that condition is `n > 2 && n < 7` (strictly between 2 and 7).
 
 ## Additional Context
 
@@ -116,15 +184,61 @@ int main()
 
 This is an additional corrected example, not a replacement for the original snippet.
 
+A `while` loop is useful when the condition should be checked before the body is run. For example:
+
+```cpp
+int i = 0;
+
+while (i < 3)
+{
+    std::cout << i << '\n';
+    ++i;
+}
+```
+
+A `do-while` loop runs the body once before testing the condition:
+
+```cpp
+int i = 0;
+
+do
+{
+    std::cout << "This prints once" << '\n';
+} while (i > 0);
+```
+
+The companion [while_loop.cpp](../../while_loop.cpp) uses a `bool` flag for input validation. It repeats while `flag` remains false, then sets `flag` to true after an accepted number is entered.
+
+The companion [do_while-loop.cpp](../../do_while-loop.cpp) has an active sentinel exercise:
+
+```cpp
+int num;
+int add = 0;
+
+do
+{
+    std::cout << "Enter number to add: " << std::endl;
+    std::cin >> num;
+    if (num >= 0)
+    {
+        add += num;
+    }
+} while (num >= 0);
+
+std::cout << "Great the sum is " << add << std::endl;
+```
+
+This pattern accepts at least one number and stops when a negative sentinel is entered. It also keeps the sentinel separate from the accumulated sum.
+
 ## Related Topics
 
-- [Operators and precedence](operators.md) — comparison and logical operators can form conditions.
-- [Input and output](input-and-output.md) — the experiments read values from `std::cin` and print messages with `std::cout`.
+- [Operators and precedence](operators.md) — comparison and logical operators can form loop conditions.
+- [Input and output](input-and-output.md) — the loop experiments read values from `std::cin` and print with `std::cout`.
 
 ## References
 
 - [cppreference: Statements](https://en.cppreference.com/w/cpp/language/statements)
-- [cppreference: `if` statement](https://en.cppreference.com/w/cpp/language/if)
-- [cppreference: `switch` statement](https://en.cppreference.com/w/cpp/language/switch)
+- [cppreference: `while` loop](https://en.cppreference.com/w/cpp/language/while)
+- [cppreference: `do-while` loop](https://en.cppreference.com/w/cpp/language/do)
 - [cppreference: `for` loop](https://en.cppreference.com/w/cpp/language/for)
-- [cppreference: Comma operator](https://en.cppreference.com/w/cpp/language/operator_other#Built-in_comma_operator)
+- [cppreference: Assignment and equality operators](https://en.cppreference.com/w/cpp/language/operator_assignment)
