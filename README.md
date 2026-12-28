@@ -4,35 +4,38 @@ A beginner's C++ learning repository containing small code experiments and an or
 
 ## Repository contents
 
-- `Notes.txt` — original, chronological learning journal; retained as the source of recorded material.
-- `notes/` — topic-based Markdown notes, corrections, and navigation index.
-- `basic_structure.cpp` — program structure, a class, a global variable, and a function.
-- `bool_DT.cpp` — `bool` values and a `void*` experiment.
-- `char_DT.cpp` — character and numeric character value experiment.
-- `constvar.cpp` — constant declaration and output.
-- `float_.cpp` — floating-point types and precision.
-- `input_output.cpp` — console input and output.
-- `interger.cpp` — integer types and signedness (the filename preserves its original spelling).
-- `keyword_identifier.cpp` — keyword and identifier experiment.
-- `operators.cpp` — arithmetic, comparison, logical, bitwise, and other operator examples.
-- `wchar_DT.cpp` — wide-character type experiment.
-- `.gitignore` — excludes generated executables and build artifacts.
+- `Notes.txt` — original chronological journal (read-only source for organized notes).
+- `notes/` — organized, technically reviewed Markdown knowledge base.
+- `examples/loops/` — standalone examples grouped by `for`, range-based `for`, `while`, `do-while`, and `break` behavior.
+- Root-level `.cpp` files — chronological learning experiments, preserved as originally developed.
+- `AGENT.md` — repository-specific contribution and documentation rules.
 
 ## Start here
 
-Open the [organized notes](notes/README.md) for the topic index, including the newer operators and precedence material. Refer to `Notes.txt` for the original learning journey; it is intentionally preserved separately from the organized documentation. The `.cpp` files are separate learning experiments rather than one combined application.
+1. Read the [organized knowledge base](notes/README.md).
+2. Follow its [control-flow and loop notes](notes/fundamentals/control-flow.md) to the related examples.
+3. Read [Notes.txt](Notes.txt) for the original learning journey; do not edit it when updating the organized notes.
+
+Each file under `examples/loops/` is a separate program; compile and run one source file at a time. Some older root-level experiment files contain multiple `main` functions and are preserved as learning records. Use the standalone files under `examples/loops/` when you want a single compilable loop example.
 
 ## Build an example
 
-Compile an individual `.cpp` file with a C++ compiler. For example, with GCC or Clang:
+With GCC or Clang, compile an individual source file using C++17 or later. For example:
 
 ```sh
-g++ -std=c++17 basic_structure.cpp -o basic_structure
-./basic_structure
+g++ -std=c++17 examples/loops/range-for-filter.cpp -o range-for-filter
+./range-for-filter
 ```
 
-On Windows, run the generated `basic_structure.exe` from a terminal or the IDE. Generated executables are ignored by Git.
+On Windows with MSVC, from a Developer Command Prompt:
 
-## Notes policy
+```bat
+cl /std:c++17 /EHsc examples\loops\range-for-filter.cpp
+range-for-filter.exe
+```
 
-When the learning journal is updated, use the new material to expand or reorganize `notes/`. Keep original wording recognizable, and place technical corrections or added explanations in clearly labeled sections rather than changing the journal.
+The examples use only the C++ standard library; no third-party dependencies are required. Generated executables are ignored by Git.
+
+## Contributing to the notes
+
+Treat `Notes.txt` as a read-only learning journal. When adding a new topic, preserve the learner's explanation in `notes/`, place factual corrections under **Technical Correction**, additions under **Additional Context**, and update the relevant index links. See [AGENT.md](AGENT.md) for the repository-specific workflow.

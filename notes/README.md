@@ -37,7 +37,11 @@ The order follows the progression in Notes.txt: broad programming paradigms and 
 - While-loop experiment: [while_loop.cpp](../while_loop.cpp)
 - Do-while-loop experiment: [do_while-loop.cpp](../do_while-loop.cpp)
 
-The C++ files are companion experiments, not replacements for the journal. Technical observations about them are labeled in the relevant topic pages.
+## Control-flow examples
+
+For examples grouped by `for`, range-based `for`, `while`, `do-while`, and `break`, open the [loop examples guide](../examples/loops/README.md). The guide maps each standalone source file to the concept it demonstrates.
+
+See [Control flow](fundamentals/control-flow.md) for the original journal excerpts, technical corrections, and explanations.
 
 ## Page conventions
 

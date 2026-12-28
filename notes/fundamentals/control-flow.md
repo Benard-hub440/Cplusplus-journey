@@ -92,6 +92,17 @@
 >     return 0;
 >
 > }
+>
+> Range-based loop in c++
+> general declaration
+> for(range declaration : range-expression)
+> {
+>
+> }
+>
+> break statements
+> breaks are used between loop and switch statements
+> used in simple loop, Nested loop and infinite loop
 
 ## Technical Correction
 
@@ -101,11 +112,12 @@
 - The three parts of a traditional `for` loop are separated by semicolons, not commas: `for (initialization; condition; update)`. The initialization happens once, the condition is checked before each iteration, and the update runs after the body (including after a `continue`).
 - The written `for(int i=1, i<=10, i++ )` is not valid syntax for the intended loop: it uses commas where the header needs semicolons, and the initializer is not a valid declaration as written. The `<<cout` line is also not a valid output statement; the stream should appear before the insertion operator, as in `std::cout << ...`.
 - `for` and `while` check their conditions before entering each iteration (entry-controlled). A `do-while` checks its condition after executing the body (exit-controlled). A loop does not require both kinds of control; omitting a `for` condition makes it behave as an always-true condition unless the loop exits another way.
-- In C++, `=` is assignment and `==` is equality comparison. The journal's `while (i=1)` assigns `1` to `i`, and the assignment expression is contextually converted to `true`, so the loop is a possible infinite loop. The declaration `int i;` is also uninitialized; using or assigning to it requires the variable to have a declared value in a valid control flow, but the assignment happens before the loop body.
+- In C++, `=` is assignment and `==` is equality comparison. The journal's `while (i=1)` assigns `1` to `i`, and the assignment expression is contextually converted to `true`, so the loop is infinite unless something inside it exits or changes the control flow. Although `int i;` is initially uninitialized, the assignment in the condition writes to it before its value is read, so that declaration is not itself a problem in this example.
 - The correct `do-while` syntax places the condition after the closing brace and requires a semicolon: `do { statement-block } while (condition);`. The journal's structural sketch accidentally puts `while(condition);` inside the opening body section.
 - `do-while` checks the condition after executing the body, so the body runs once even if the condition is false initially. The comparison example with `i == 0` prints once; in contrast, `while (i > 0)` checks first and prints nothing for `i == 0`.
-- The [do_while-loop.cpp](../../do_while-loop.cpp) exercise sums entered non-negative numbers and stops on the first negative number. The negative sentinel is tested by the condition but is not added because the `if (num >= 0)` guard runs before the condition is checked.
+- The [do-while-sentinel-sum.cpp](../../examples/loops/do-while-sentinel-sum.cpp) exercise sums entered non-negative numbers and stops on the first negative number. The negative sentinel is tested by the condition but is not added because the `if (number >= 0)` guard runs before the condition is checked.
 - The commented area example in [do_while-loop.cpp](../../do_while-loop.cpp) never reads `c` and prints `c` without assigning it a continuation choice, so `c` would be uninitialized. For a continuation loop, initialize `c` and read it after each calculation, or use a clear input-validation approach.
+- The active calculator in [do_while-loop.cpp](../../do_while-loop.cpp) handles division by zero, but it does not check whether reading the menu choice or operands succeeded. If numeric input fails, the stream remains in a failed state and the program may use values that were not successfully read.
 - The [while_loop.cpp](../../while_loop.cpp) experiment uses `bool flag` to repeat until the user enters a number strictly outside the invalid range `n <= 2 || n >= 7`. The accepted range described by that condition is `n > 2 && n < 7` (strictly between 2 and 7).
 
 ## Additional Context
@@ -209,26 +221,54 @@ do
 
 The companion [while_loop.cpp](../../while_loop.cpp) uses a `bool` flag for input validation. It repeats while `flag` remains false, then sets `flag` to true after an accepted number is entered.
 
-The companion [do_while-loop.cpp](../../do_while-loop.cpp) has an active sentinel exercise:
+The separate [do-while-sentinel-sum.cpp](../../examples/loops/do-while-sentinel-sum.cpp) demonstrates the journal's sentinel-sum pattern:
 
 ```cpp
-int num;
+    int number;
 int add = 0;
 
 do
 {
     std::cout << "Enter number to add: " << std::endl;
-    std::cin >> num;
-    if (num >= 0)
+    std::cin >> number;
+    if (number >= 0)
     {
-        add += num;
+        add += number;
     }
-} while (num >= 0);
+} while (number >= 0);
 
 std::cout << "Great the sum is " << add << std::endl;
 ```
 
 This pattern accepts at least one number and stops when a negative sentinel is entered. It also keeps the sentinel separate from the accumulated sum.
+
+The active [do_while-loop.cpp](../../do_while-loop.cpp) is now a menu calculator. Its `do-while` repeats the menu, `break` exits when the user chooses `q` or `Q`, and the division branch checks for a zero divisor.
+
+### Range-based `for`
+
+The original vector experiment is preserved in [range-based-loop-original.cpp](../../examples/loops/range-based-loop-original.cpp). It iterates over a vector and prints values divisible by 3 or 5. The formatted [range-for-filter.cpp](../../examples/loops/range-for-filter.cpp) uses a read-only loop variable because the example only examines each value:
+
+```cpp
+for (const int number : numbers)
+{
+    if (number % 3 == 0 || number % 5 == 0)
+    {
+        std::cout << number << '\n';
+    }
+}
+```
+
+This is a cleaned-up companion example; it does not replace the original.
+
+### `break` in loops and `switch`
+
+The standalone examples are grouped by use:
+
+- [Break from a `for` loop](../../examples/loops/break-in-for.cpp) stops when the counter reaches 6.
+- [Break from a sentinel loop](../../examples/loops/break-sentinel-sum.cpp) stops reading when a negative number is entered.
+- [Break from a nested loop](../../examples/loops/break-in-nested-loop.cpp) exits the inner loop when `j` reaches 3; the outer loop then continues.
+
+Browse [all loop examples](../../examples/loops/README.md) for the complete set.
 
 ## Related Topics
 
@@ -242,3 +282,5 @@ This pattern accepts at least one number and stops when a negative sentinel is e
 - [cppreference: `do-while` loop](https://en.cppreference.com/w/cpp/language/do)
 - [cppreference: `for` loop](https://en.cppreference.com/w/cpp/language/for)
 - [cppreference: Assignment and equality operators](https://en.cppreference.com/w/cpp/language/operator_assignment)
+- [cppreference: Range-based `for` loop](https://en.cppreference.com/w/cpp/language/range-for)
+- [cppreference: `break` statement](https://en.cppreference.com/w/cpp/language/break)

@@ -223,5 +223,15 @@ int main()
     return 0;
 }
 
+Range-based loop in c++
+general declaration 
+for(range declaration : range-expression)
+{
+
+}
+
+break statements
+breaks are used between loop and switch statements
+used in simple loop, Nested loop and infinite loop
 
 
