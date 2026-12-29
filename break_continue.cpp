@@ -1,4 +1,4 @@
-#include <iostream>
+/*#include <iostream>
 
 using namespace std;
 
@@ -56,5 +56,49 @@ int main()
             cout << i << j << endl;
         }
     }
+    return 0;
+}
+*/
+
+// continue statement
+
+#include <iostream>
+
+using namespace std;
+
+int main()
+{
+    for (int i = 0; i <= 5; i++)
+    {
+        if (i == 2)
+        {
+            continue;
+        }
+        else
+        {
+            cout << i << endl;
+        }
+    }
+    return 0;
+}
+// Exercise nested loop
+
+#include <iostream>
+
+using namespace std;
+
+int main()
+{
+
+    int data[] = {10, 1, 3, -4, 7, 5};
+    int total = 0;
+    for (int i = 0; i < 6; i++)
+    {
+        for (int j = j + 1; j < 6; j++)
+        {
+            total += data[i] * data[j];
+        }
+    }
+    cout << total;
     return 0;
 }

@@ -103,6 +103,18 @@
 > break statements
 > breaks are used between loop and switch statements
 > used in simple loop, Nested loop and infinite loop
+>
+> continue statement
+> used to skip some statement in a loop
+> Does not break out of the loop like in c++
+>
+> infinite_loop in c++
+> loop has no termination condition
+> loop has terminating condition that cannot be met
+> loop has a condition that instructs it to start overloading
+>
+> Nested loop
+> can be used to represent 3D output
 
 ## Technical Correction
 
@@ -119,6 +131,9 @@
 - The commented area example in [do_while-loop.cpp](../../do_while-loop.cpp) never reads `c` and prints `c` without assigning it a continuation choice, so `c` would be uninitialized. For a continuation loop, initialize `c` and read it after each calculation, or use a clear input-validation approach.
 - The active calculator in [do_while-loop.cpp](../../do_while-loop.cpp) handles division by zero, but it does not check whether reading the menu choice or operands succeeded. If numeric input fails, the stream remains in a failed state and the program may use values that were not successfully read.
 - The [while_loop.cpp](../../while_loop.cpp) experiment uses `bool flag` to repeat until the user enters a number strictly outside the invalid range `n <= 2 || n >= 7`. The accepted range described by that condition is `n > 2 && n < 7` (strictly between 2 and 7).
+- `break` exits the nearest enclosing loop or `switch`; in nested loops it does not automatically exit every loop. `continue` does not terminate the loop: it skips the rest of the current iteration of the nearest enclosing loop. In a traditional `for` loop, the update expression still runs after `continue`, then the condition is checked again.
+- An infinite loop is one whose execution does not reach its normal termination condition. It may have no condition (for example, `for (;;)`), a condition that stays true, or a condition that never becomes false. The phrase “start overloading” in the journal is not standard terminology for loop behavior.
+- A nested loop can be used to visit combinations of values, grids, or multidimensional data. It does not by itself represent 3D output; the result depends on what the loops print or compute.
 
 ## Additional Context
 
@@ -269,6 +284,29 @@ The standalone examples are grouped by use:
 - [Break from a nested loop](../../examples/loops/break-in-nested-loop.cpp) exits the inner loop when `j` reaches 3; the outer loop then continues.
 
 Browse [all loop examples](../../examples/loops/README.md) for the complete set.
+
+### `continue` and nested-loop exercise
+
+The [break_continue.cpp](../../break_continue.cpp) experiment includes a `for` loop that skips the value `2` with `continue`. Its output is `0`, `1`, `3`, `4`, and `5`, each on its own line. Because this is a `for` loop, its increment still occurs after the skipped iteration.
+
+The same file also contains an active nested-loop exercise that multiplies pairs of values in an array and accumulates their products. Its inner-loop initializer is currently `int j = j + 1`, which reads `j` before it has been initialized; that is undefined behavior. For each unordered pair of distinct elements, initialize the inner counter from the already initialized outer counter instead:
+
+```cpp
+int data[] = {10, 1, 3, -4, 7, 5};
+int total = 0;
+
+for (int i = 0; i < 6; ++i)
+{
+    for (int j = i + 1; j < 6; ++j)
+    {
+        total += data[i] * data[j];
+    }
+}
+
+std::cout << total;
+```
+
+This corrected version visits each pair once and produces `142`. It is shown separately for explanation; the original experiment is preserved. The source file also contains multiple active `main` definitions, so it must be split into separate examples or have one entry point disabled before it can be compiled as a single program.
 
 ## Related Topics
 

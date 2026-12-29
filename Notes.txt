@@ -234,4 +234,16 @@ break statements
 breaks are used between loop and switch statements
 used in simple loop, Nested loop and infinite loop
 
+continue statement
+used to skip some statement in a loop
+Does not break out of the loop like in c++
+
+
+infinite_loop in c++
+loop has no termination condition
+loop has terminating condition that cannot be met
+loop has a condition that instructs it to start overloading
+
+Nested loop
+can be used to represent 3D output
 

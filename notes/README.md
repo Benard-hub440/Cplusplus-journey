@@ -36,6 +36,7 @@ The order follows the progression in Notes.txt: broad programming paradigms and 
 - For-loop experiment: [for_loop.cpp](../for_loop.cpp)
 - While-loop experiment: [while_loop.cpp](../while_loop.cpp)
 - Do-while-loop experiment: [do_while-loop.cpp](../do_while-loop.cpp)
+- Break, continue, and nested-loop experiment: [break_continue.cpp](../break_continue.cpp)
 
 ## Control-flow examples
 
