@@ -54,7 +54,7 @@
 > while(condition);
 > }
 > do-whileloop
-> #include <iostream>
+> #include <iostream></iostream>
 >
 > using namespace std;
 >
@@ -62,19 +62,19 @@
 > {
 > int i = 0;
 >
->     do
->     {
->         cout << "Hi Benard" << endl;
->     } while (i > 0);
+> do
+> {
+> cout << "Hi Benard" << endl;
+> } while (i > 0);
 >
->     cout << "Out of loop" << endl;
+> cout << "Out of loop" << endl;
 >
->     return 0;
+> return 0;
 >
 > }
 >
 > versus while loop
-> #include <iostream>
+> #include <iostream></iostream>
 >
 > using namespace std;
 >
@@ -82,14 +82,14 @@
 > {
 > int i = 0;
 >
->     while (i > 0)
->     {
->         cout << "Hi Benard" << endl;
->     }
+> while (i > 0)
+> {
+> cout << "Hi Benard" << endl;
+> }
 >
->     cout << "Out of loop" << endl;
+> cout << "Out of loop" << endl;
 >
->     return 0;
+> return 0;
 >
 > }
 >
