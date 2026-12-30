@@ -236,7 +236,7 @@ used in simple loop, Nested loop and infinite loop
 
 continue statement
 used to skip some statement in a loop
-Does not break out of the loop like in c++
+Does not break out of the loop like in break statements.
 
 
 infinite_loop in c++
@@ -247,3 +247,14 @@ loop has a condition that instructs it to start overloading
 Nested loop
 can be used to represent 3D output
 
+Arrays in c++
+these are derived or compound data types
+eg int a[60],
+float marks [60], char c[5]
+in c++ Arrays mixing of data types is not allowed
+we have Declaration and Definition In Declaration no memory alocation while definiition there is memory allocation.
+we can assign manually for example int roll_no[]={1,4,8,0,-5};
+
+Memory Representation & Accessing Array elements
+stored in a continous memory allocation - int a[5] = {1,2,0}, 1 shall be assigned memory location to eg 100 - 104 as it takes 4 bytes of storage in the memory
+indexing of arays mostly starts from 0 in arrays

@@ -312,6 +312,7 @@ This corrected version visits each pair once and produces `142`. It is shown sep
 
 - [Operators and precedence](operators.md) — comparison and logical operators can form loop conditions.
 - [Input and output](input-and-output.md) — the loop experiments read values from `std::cin` and print with `std::cout`.
+- [Arrays](arrays.md) — loops can traverse an array or examine pairs of its elements.
 
 ## References
 
