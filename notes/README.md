@@ -16,6 +16,7 @@ These pages organize the topics currently recorded in the original learning jour
 10. [Operators and precedence](fundamentals/operators.md)
 11. [Control flow](fundamentals/control-flow.md)
 12. [Arrays](fundamentals/arrays.md)
+13. [Two-dimensional arrays and addressing](fundamentals/two-dimensional-arrays.md)
 
 The order follows the progression in Notes.txt: broad programming paradigms and OOP, then program structure, constants, names, types, I/O, operators, control flow, and arrays. The individual pages group related explanations together.
 
@@ -39,6 +40,7 @@ The order follows the progression in Notes.txt: broad programming paradigms and 
 - Do-while-loop experiment: [do_while-loop.cpp](../do_while-loop.cpp)
 - Break, continue, and nested-loop experiment: [break_continue.cpp](../break_continue.cpp)
 - Array declaration, traversal, and pair-sum experiment: [arrays.cpp](../arrays.cpp)
+- Two-dimensional array and nested-loop experiment: [twoD.cpp](../twoD.cpp)
 
 ## Control-flow examples
 
@@ -47,6 +49,8 @@ For examples grouped by `for`, range-based `for`, `while`, `do-while`, and `brea
 See [Control flow](fundamentals/control-flow.md) for the original journal excerpts, technical corrections, and explanations.
 
 See [Arrays](fundamentals/arrays.md) for the array notes and the current pair-sum experiment.
+
+See [Two-dimensional arrays and addressing](fundamentals/two-dimensional-arrays.md) for 2D initialization, row-major/column-major order, and address formulas.
 
 ## Page conventions
 

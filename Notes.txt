@@ -258,3 +258,48 @@ we can assign manually for example int roll_no[]={1,4,8,0,-5};
 Memory Representation & Accessing Array elements
 stored in a continous memory allocation - int a[5] = {1,2,0}, 1 shall be assigned memory location to eg 100 - 104 as it takes 4 bytes of storage in the memory
 indexing of arays mostly starts from 0 in arrays
+
+2.D arrays
+-The need od 2.D  - float marks [5][15]; instead of repeating the arrays
+-First array is the row an the second is the column size
+Initialization at compile time 
+float marks[2][3] = {56.95,10.2,98.98,71.6,95,91};
+or use a nested list float marks[2][3] = {{56.95,10.2,98.98},{71.6,95,91}};
+Run-time Initialization
+int arr[2][3];
+for(i=0;i<2;i++)
+{
+    for(j=0;j<3;j++)
+    {
+        cin>>arr[i][j];
+    }
+}
+
+Adressing of array elements
+formula = B + S *(i-L.B)
+example = 100 + 4 *(3-0) 
+=112
+
+memory Representation od 2D arrays
+Row Major 
+
+Column Major
+
+Drressing 0f 2D array elements
+int a[3][3]={{1,10},{-1,9,5},{2,70,22}};
+Row major Representation
+m = no of rows and n = no of columns
+a[i][j] = B.A + [i * n + j] * size
+
+column Major
+a[i][j]=B.A + [j*m+i]* size 
+
+complete formula for addressing
+row major
+a[i][j]=B.A + [(i-lr)*n+(j-lc)]*size
+
+column major
+a[i][j]=B.A + [(lj-lc)* m +(i-lr)] * size
+
+
+
